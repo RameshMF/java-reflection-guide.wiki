@@ -21,7 +21,8 @@ _getFields()_ method returns the array of public fields of the class including p
  * @throws ClassNotFoundException
  */
 public static void pulicFields() throws ClassNotFoundException {
-	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
+	Class<?> concreteClass = Class.
+               forName("com.javaguides.reflection.classes.ConcreteClass");
 	Field[] fields = concreteClass.getFields();
 	for (Field field : fields) {
 		System.out.println(field.getName());
@@ -43,7 +44,8 @@ Reflection API also provides method to get specific public field of a class thro
  * @throws SecurityException 
  * @throws NoSuchFieldException 
  */
-public static void pulicFields() throws ClassNotFoundException, NoSuchFieldException,SecurityException {
+public static void pulicFields() throws ClassNotFoundException, 
+                                      NoSuchFieldException,SecurityException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.fields.User");
 	Field field = concreteClass.getField("id");
 	System.out.println(field.getName());
@@ -62,7 +64,8 @@ We can use _getDeclaringClass()_ of field object to get the class declaring the 
  * @throws NoSuchFieldException
  * @throws SecurityException
  */
-public static void fieldDeclaringClass() throws ClassNotFoundException, NoSuchFieldException, SecurityException{
+public static void fieldDeclaringClass() throws ClassNotFoundException
+        , NoSuchFieldException, SecurityException{
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.fields.User");
 	Field field = concreteClass.getField("id");
 	System.out.println(field.getDeclaringClass().getCanonicalName());
@@ -82,7 +85,8 @@ _getType()_ method returns the Class object for the declared field type, if fiel
  * @throws NoSuchFieldException
  * @throws SecurityException
  */
-public static void fieldType() throws ClassNotFoundException, NoSuchFieldException, SecurityException{
+public static void fieldType() throws ClassNotFoundException
+        , NoSuchFieldException, SecurityException{
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.fields.User");
 	Field field = concreteClass.getField("id");
 	System.out.println(field.getType().getCanonicalName());
@@ -103,7 +107,8 @@ We can get and set the value of a field in an Object using reflection.
  * @throws IllegalAccessException 
  * @throws IllegalArgumentException 
  */
-public static void setFieldValue() throws ClassNotFoundException, NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException{
+public static void setFieldValue() throws ClassNotFoundException, 
+        NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException{
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.fields.User");
 	User user = new User(10);
 	Field field = concreteClass.getField("id");
@@ -134,7 +139,8 @@ We know that private fields and methods can’t be accessible outside of the cla
  * @throws IllegalAccessException 
  * @throws IllegalArgumentException 
  */
-public static void setPrivateFieldValue() throws ClassNotFoundException, NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException{
+public static void setPrivateFieldValue() throws ClassNotFoundException,
+        NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException{
 	Field privateField = Class.forName("com.javaguides.reflection.fields.User").getDeclaredField("name");
 	//turning off access check with below method call
 	privateField.setAccessible(true);
