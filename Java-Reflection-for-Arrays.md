@@ -1,8 +1,7 @@
-From the Java virtual machine's perspective, arrays and enumerated types (or enums) are just classes.
+## Overview
+Arrays have a component type and a length (which is not part of the type). Arrays may be maniuplated either in their entirety or component by component. Reflection provides the [java.lang.reflect.Array](https://docs.oracle.com/javase/tutorial/reflect/special/arrayComponents.html) class.
 
-
-Arrays
-Arrays have a component type and a length (which is not part of the type). Arrays may be maniuplated either in their entirety or component by component. Reflection provides the [java.lang.reflect.Array](https://docs.oracle.com/javase/tutorial/reflect/special/arrayComponents.html) class for the latter purpose.
+## Java Reflection for Arrays
 
 * Identifying Array Types - describes how to determine if a class member is a field of array type
 * Creating New Arrays - illustrates how to create new instances of arrays with simple and complex component types
