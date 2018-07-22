@@ -129,7 +129,7 @@ Examples to demonstrate
  * 
  * @throws ClassNotFoundException
  */
-public static void getClassObjects() throws ClassNotFoundException {
+public static void classObjects() throws ClassNotFoundException {
 
 	Class<BaseClass> baseClass = BaseClass.class;
 	System.out.println(baseClass.getCanonicalName());
@@ -223,7 +223,7 @@ _getClasses()_ method of a Class representation of object returns an array conta
  * 
  * @throws ClassNotFoundException
  */
-public static void getPublicMemberClasses() throws ClassNotFoundException {
+public static void publicMemberClasses() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Class<?>[] classes = concreteClass.getClasses();
 	for (Class<?> class1 : classes) {
@@ -247,7 +247,7 @@ _getDeclaredClasses()_ method returns an array of Class objects reflecting all t
  * 
  * @throws ClassNotFoundException
  */
-public static void getDeclaredClasses() throws ClassNotFoundException {
+public static void declaredClasses() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Class<?>[] classes = concreteClass.getDeclaredClasses();
 	for (Class<?> class1 : classes) {
@@ -273,7 +273,7 @@ _getDeclaringClass()_ method returns the Class object representing the class in 
  * 
  * @throws ClassNotFoundException
  */
-public static void getDeclaringClass() throws ClassNotFoundException {
+public static void declaringClass() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass$InnerProtectedClass");
 	System.out.println(concreteClass.getDeclaringClass().getCanonicalName());
 	// prints com.javaguides.reflection.classes.ConcreteClass
@@ -310,7 +310,7 @@ _getModifiers()_ method returns the int representation of the class modifiers, w
  * 
  * @throws ClassNotFoundException
  */
-public static void getClassModifiers() throws ClassNotFoundException {
+public static void classModifiers() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	System.out.println(Modifier.toString(concreteClass.getModifiers()));
 	// prints public
@@ -337,7 +337,7 @@ _getGenericInterfaces()_ method returns the array of interfaces implemented by t
  * 
  * @throws ClassNotFoundException
  */
-public static void getGenericInterfaces() throws ClassNotFoundException {
+public static void genericInterfaces() throws ClassNotFoundException {
 
 	Type[] interfaces = Class.forName("java.util.HashMap").getGenericInterfaces();
 	// prints "[java.util.Map<K, V>, interface java.lang.Cloneable,
@@ -362,7 +362,7 @@ _getMethods()_ method returns the array of public methods of the Class including
  * 
  * @throws ClassNotFoundException
  */
-public static void getPublicMethods() throws ClassNotFoundException {
+public static void publicMethods() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Method[] methods = concreteClass.getMethods();
 	for (Method method : methods) {
@@ -397,7 +397,7 @@ _getConstructors()_ method returns the list of public constructors of the class 
  * 
  * @throws ClassNotFoundException
  */
-public static void getPublicConstructors() throws ClassNotFoundException {
+public static void publicConstructors() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Constructor<?>[] constructors = concreteClass.getConstructors();
 	for (Constructor constructor : constructors) {
@@ -418,7 +418,7 @@ _getFields()_ method returns the array of public fields of the class including p
  * 
  * @throws ClassNotFoundException
  */
-public static void getPulicFields() throws ClassNotFoundException {
+public static void pulicFields() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Field[] fields = concreteClass.getFields();
 	for (Field field : fields) {
@@ -440,7 +440,7 @@ _getAnnotations()_ method returns all the annotations for the element, we can us
  * 
  * @throws ClassNotFoundException
  */
-public static void getAnnotations() throws ClassNotFoundException {
+public static void annotations() throws ClassNotFoundException {
 	Class<?> concreteClass = Class.forName("com.javaguides.reflection.classes.ConcreteClass");
 	Annotation[] annotations = concreteClass.getAnnotations();
 	for (Annotation annotation : annotations) {
