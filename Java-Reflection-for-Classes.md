@@ -1,3 +1,4 @@
+## Overview
 In Java, every type is either a reference or a primitive. _Classes_, _enums_, and _arrays_ (which all inherit from java.lang.Object) as well as _interfaces_ are all reference types.
 Examples of reference types include _java.lang.String_, all of the wrapper classes for primitive types such as _java.lang.Double_, the interface _java.io.Serializable_, and the enum _javax.swing.SortOrder_. 
 
@@ -5,6 +6,7 @@ There is a fixed set of primitive types: _boolean, byte, short, int, long, char,
 
 _java.lang.Class_ is the entry point for all the reflection operations. For every type of object, JVM instantiates an immutable instance of _java.lang.Class_ that provides methods to examine the runtime properties of the object and create new objects, invoke its method and get/set object fields.
 
+## Reflection Class API Examples
 In this guide, we will look into important methods of Class, for convenience, I am creating some classes and interfaces with [Inheritance](http://www.javaguides.net/2018/05/inheritance-in-java.html) hierarchy.
 
 Let's First create BaseInterface,BaseClass and ConcreteClass then we will apply all the reflection API's on these reference types.
@@ -416,7 +418,9 @@ Output:
 id
 ```
 ## Get All Annotations
-_getAnnotations()_ method returns all the annotations for the element, we can use it with class, fields and methods also. ```java
+_getAnnotations()_ method returns all the annotations for the element, we can use it with class, fields and methods also. 
+
+```java
 /**
  * getAnnotations() method returns all the annotations for the element, 
  *  we can use it with class, fields and methods.
