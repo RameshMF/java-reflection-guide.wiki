@@ -7,9 +7,22 @@ There is a fixed set of primitive types: _boolean, byte, short, int, long, char,
 _java.lang.Class_ is the entry point for all the reflection operations. For every type of object, JVM instantiates an immutable instance of _java.lang.Class_ that provides methods to examine the runtime properties of the object and create new objects, invoke its method and get/set object fields.
 
 ## Reflection Class API Examples
-In this guide, we will look into important methods of Class, for convenience, I am creating some classes and interfaces with [Inheritance](http://www.javaguides.net/2018/05/inheritance-in-java.html) hierarchy.
 
-Let's First create BaseInterface,BaseClass and ConcreteClass then we will apply all the reflection API's on these reference types.
+* Get Class Object
+* Get Super Class
+* Get Public Member Classes
+* Get Declared Classes
+* Get Declaring Class
+* Getting Package Name
+* Getting Class Modifiers
+* Get Type Parameters
+* Get Implemented Interfaces
+* Get All Public Methods
+* Get All Public Constructors
+* Get All Public Fields
+* Get All Annotations
+
+In this guide, we will look into all the above important methods of Class. Let's First create BaseInterface,BaseClass and ConcreteClass then we will apply all the reflection API's on these reference types.
 ### BaseInterface.java
 ```java
 package com.javaguides.reflection.classes;
