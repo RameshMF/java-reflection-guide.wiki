@@ -1,10 +1,15 @@
+## Overview
 A constructor is used in the creation of an object that is an instance of a class. Typically it performs operations required to initialize the class before methods are invoked or fields are accessed. Constructors are never inherited.
 
 The key classes used when working with constructors are _Class_ and _java.lang.reflect.Constructor_.
 
-Reflection Constructors API Examples
+## Reflection Constructors API Examples
 
-
+* Finding Constructors
+* Retrieving and Parsing Constructor Modifiers
+* Creating New Class Instances
+* Get Constructor
+* Get Constructor Information
 
 ## Finding Constructors
 A constructor declaration includes the name, modifiers, parameters, and list of throwable exceptions. The _java.lang.reflect.Constructor_ class provides a way to obtain this information.
@@ -225,7 +230,7 @@ public class Customer {
 	}
 }
 ```
-Get Constructor
+## Get Constructor
 _ getConstructor()_ method on the class representation of object to get specific public constructor.
 ```java
 Class<?> clazz = Class.forName("com.javaguides.reflection.constructors.Customer");
