@@ -452,3 +452,6 @@ Output:
 ```
 @java.lang.Deprecated()
 ```
+## Reference
+https://docs.oracle.com/javase/tutorial/reflect/class/index.html
+https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/package-summary.html
