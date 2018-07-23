@@ -118,7 +118,7 @@ public static boolean isEqualsMethod(Method method) {
 	return (paramTypes.length == 1 && paramTypes[0] == Object.class);
 }
 ```
-10. Check method is an "hashCode" method
+## 10. Check method is an "hashCode" method
 Determine whether the given method is a "hashCode" method.
 ```java
 public static boolean isHashCodeMethod(Method method) {
