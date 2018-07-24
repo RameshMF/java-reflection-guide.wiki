@@ -28,7 +28,7 @@ public static void setField(Field field, Object target, Object value) {
 		field.set(target, value);
 	} catch (IllegalAccessException ex) {
 		throw new IllegalStateException(
-				"Unexpected reflection exception - " + ex.getClass().getName() + ": " + ex.getMessage());
+		"Unexpected reflection exception - " + ex.getClass().getName() + ": " + ex.getMessage());
 	}
 }
 ```
@@ -40,7 +40,7 @@ public static Object getField(Field field, Object target) {
 		return field.get(target);
 	} catch (IllegalAccessException ex) {
 		throw new IllegalStateException(
-				"Unexpected reflection exception - " + ex.getClass().getName() + ": " + ex.getMessage());
+		"Unexpected reflection exception - " + ex.getClass().getName() + ": " + ex.getMessage());
 	}
 }
 ```
@@ -48,7 +48,8 @@ public static Object getField(Field field, Object target) {
 Make the given field accessible, explicitly setting it accessible if necessary.
 ```java
 public static void makeAccessible(Field field) {
-	if ((!Modifier.isPublic(field.getModifiers()) || !Modifier.isPublic(field.getDeclaringClass().getModifiers())
+	if ((!Modifier.isPublic(field.getModifiers()) 
+                        || !Modifier.isPublic(field.getDeclaringClass().getModifiers())
 			|| Modifier.isFinal(field.getModifiers())) && !field.isAccessible()) {
 		field.setAccessible(true);
 	}
@@ -122,6 +123,129 @@ public static boolean isEqualsMethod(Method method) {
 Determine whether the given method is a "hashCode" method.
 ```java
 public static boolean isHashCodeMethod(Method method) {
-	return (method != null && method.getName().equals("hashCode") && method.getParameterCount() == 0);
+	return (method != null && method.getName().equals("hashCode") 
+               && method.getParameterCount() == 0);
+}
+```
+## 10. Check method is an "toString" method
+Determine whether the given method is a "toString" method.
+```java
+public static boolean isToStringMethod(Method method) {
+	return (method != null && method.getName().equals("toString") 
+               && method.getParameterCount() == 0);
+}
+```
+## 11. Make the Given Method Accessible
+Make the given method accessible, explicitly setting it accessible if necessary.
+```java
+public static void makeAccessible(Method method) {
+	if ((!Modifier.isPublic(method.getModifiers()) 
+		|| !Modifier.isPublic(method.getDeclaringClass().getModifiers()))
+			&& !method.isAccessible()) {
+		method.setAccessible(true);
+	}
+}
+```
+## 12. Get All Setter Methods
+
+Finds all setters in the given class and super classes.
+```java
+public static List<Method> getSetters(Class<?> clazz) {
+	Method[] methods = clazz.getMethods();
+
+	List<Method> list = new ArrayList<Method>();
+
+	for (Method method : methods) {
+		if (isSetter(method)) {
+			list.add(method);
+		}
+	}
+
+	return list;
+}
+
+public static boolean isSetter(Method method) {
+	return method.getReturnType().equals(Void.TYPE) && 
+		   !Modifier.isStatic(method.getModifiers()) && 
+		   method.getParameterTypes().length == 1;
+}
+```
+## 13. Check if Class is Public
+```java
+public static boolean isPublic(Class<?> clazz) {
+	return Modifier.isPublic(clazz.getModifiers());
+}
+```
+## 14. Check if Method or Field or Costructir is Public
+
+Member is an interface that reflects identifying information about a single member (a field or a method) or a constructor.
+```java
+public static boolean isPublic(Member member) {
+	return Modifier.isPublic(member.getModifiers());
+}
+```
+## 15. Check If Class is Private
+```java
+public static boolean isPrivate(Class<?> clazz) {
+	return Modifier.isPrivate(clazz.getModifiers());
+}
+```
+## 16. Check If Method or Field or Constructor is Private
+```java
+public static boolean isPrivate(Member member) {
+	return Modifier.isPrivate(member.getModifiers());
+}
+```
+## 17. Check if Method or Field or Constructor is not Private
+```java
+public static boolean isNotPrivate(Member member) {
+	return !isPrivate(member);
+}
+```
+## 18. Check if the Class is Abstract
+```java
+public static boolean isAbstract(Class<?> clazz) {
+	return Modifier.isAbstract(clazz.getModifiers());
+}
+```
+## 19. Check if Method or Field or Constructor Abstract
+```java
+public static boolean isAbstract(Member member) {
+	return Modifier.isAbstract(member.getModifiers());
+}
+```
+## 20. Check if the Class is Static
+```java
+public static boolean isStatic(Class<?> clazz) {
+	return Modifier.isStatic(clazz.getModifiers());
+}
+```
+## 21. Check if Method or Field or Constructor are static
+public static boolean isStatic(Member member) {
+	return Modifier.isStatic(member.getModifiers());
+}
+## 22. Check if the Class is Inner Class
+Determine if the supplied class is an inner class.
+```java
+public static boolean isInnerClass(Class<?> clazz) {
+	return !isStatic(clazz) && clazz.isMemberClass();
+}
+```
+## 23. Check if the Object is an Array 
+Determine if the supplied object is an array.
+```java
+public static boolean isArray(Object obj) {
+	return (obj != null && obj.getClass().isArray());
+}
+```
+## 24. Make the Given Constructor Accessible
+Make the given constructor accessible, explicitly setting it accessible if necessary.
+```java
+public static void makeAccessible(Constructor<?> ctor) {
+	if ((!Modifier.isPublic(ctor.getModifiers()) 
+	    || !Modifier.isPublic(ctor.getDeclaringClass().getModifiers()))
+			&& !ctor.isAccessible()) {
+		ctor.setAccessible(true);
+	}
 }
 ```
