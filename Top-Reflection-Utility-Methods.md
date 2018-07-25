@@ -221,9 +221,11 @@ public static boolean isStatic(Class<?> clazz) {
 }
 ```
 ## 21. Check if Method or Field or Constructor are static
+```java
 public static boolean isStatic(Member member) {
 	return Modifier.isStatic(member.getModifiers());
 }
+```
 ## 22. Check if the Class is Inner Class
 Determine if the supplied class is an inner class.
 ```java
