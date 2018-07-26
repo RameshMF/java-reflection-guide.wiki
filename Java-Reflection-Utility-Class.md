@@ -1,3 +1,4 @@
+## 1. Overview
 [Java Reflection](http://www.javaguides.net/p/java-reflection-guide.html) makes it possible to inspect classes, interfaces, fields and methods at runtime, without knowing the names of the classes, methods etc. at compile time. It is also possible to instantiate new objects, invoke methods and get/set field values using reflection.
 
 In this article, we will see Reflection utility class which contains list of commonly used generic utility methods.
@@ -5,7 +6,7 @@ These methods are well tested with our local development environment and checkou
 
 Don't forget to checkout : [Top Reflection Utility Methods](http://www.javaguides.net/2018/07/top-reflection-utility-methods.html)
 
-## ReflectionUtils.java
+## 2. ReflectionUtils.java
 ```java
 package com.javaguides.reflection.methods;
 
@@ -205,8 +206,7 @@ public class ReflectionUtils {
 	}
 
 	public static boolean isSetter(Method method) {
-		return method.getReturnType().equals(Void.TYPE) && // FIXME: needed
-															// /required?
+		return method.getReturnType().equals(Void.TYPE) && 
 				!Modifier.isStatic(method.getModifiers()) && method.getParameterTypes().length == 1;
 	}
 
